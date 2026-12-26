@@ -1,0 +1,19 @@
+# Claves y variables de entorno
+.env
+*.env
+.env.*
+
+# Entorno virtual de Python
+.venv/
+venv/
+
+# Cachés de Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
