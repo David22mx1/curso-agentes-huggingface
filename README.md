@@ -21,7 +21,7 @@ El curso usa la API de inferencia de Hugging Face, pero las cuentas gratuitas ya
 
 ## Estructura
 
-- `unidad-1/` — resumen de la Unidad 1 y sus prácticas.
-- `unidad-2/2.1-smolagents/` — resumen de la parte de smolagents y los agentes que vaya creando.
+- `unidad-1/` — resumen de la Unidad 1 y sus prácticas (`practicas/`).
+- `unidad-2/2.1-smolagents/` — resumen de la parte de smolagents y los agentes que voy creando (`practicas/`).
 
 Conforme avance iré añadiendo el resto de unidades con el mismo formato: resumen en mis palabras y código de las prácticas.
