@@ -1,0 +1,18 @@
+# Dependencias de las prácticas publicadas (Unidades 1 y 2.1).
+# Ejecución local con Ollama (modelo qwen3:8b); véase el README principal.
+
+# Framework de agentes y conexión con el modelo local
+smolagents[litellm,toolkit]
+litellm
+ollama
+
+# Herramientas utilizadas en las prácticas
+duckduckgo-search
+pytz
+numpy
+
+# Inspección de ejecuciones (práctica 7_langfuse.py)
+langfuse
+opentelemetry-sdk
+opentelemetry-exporter-otlp
+openinference-instrumentation-smolagents

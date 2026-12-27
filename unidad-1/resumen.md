@@ -1,8 +1,8 @@
 # Unidad 1. Fundamentos de los agentes de IA
 
-Mi resumen de la primera unidad del curso, que completé con un 90 % en el test final.
+Resumen de la primera unidad del curso, completada con un 90 % en el cuestionario final.
 
-La idea central que me quedo: un LLM por sí solo genera texto. Un agente es el sistema completo que rodea a ese modelo: le da un objetivo, herramientas para actuar sobre un entorno y un bucle que le permite observar el resultado de cada acción y decidir el siguiente paso.
+La idea central de la unidad es la siguiente: un LLM por sí solo genera texto. Un agente es el sistema completo que rodea a ese modelo: le da un objetivo, herramientas para actuar sobre un entorno y un bucle que le permite observar el resultado de cada acción y decidir el siguiente paso.
 
 ## Qué es un agente
 
@@ -13,7 +13,7 @@ Tiene dos partes:
 - **El cerebro:** el modelo de IA, normalmente un LLM. Interpreta la instrucción en lenguaje natural, razona, planifica y decide qué acción tomar según la situación.
 - **El cuerpo:** las capacidades y herramientas con las que está equipado para actuar: buscar en la web, consultar una base de datos, enviar un correo, ejecutar código, generar una imagen. El alcance de sus acciones depende de ese equipamiento.
 
-El ejemplo del curso es Alfred, un agente al que se le pide un café. Alfred entiende la petición, planifica los pasos (ir a la cocina, usar la cafetera, preparar el café, traerlo), actúa usando una herramienta (la cafetera) y entrega el resultado. Trasladado a software: la petición es mi mensaje, la planificación es el razonamiento del LLM y la cafetera es una función de Python, una API o un buscador.
+El ejemplo del curso es Alfred, un agente al que se le pide un café. Alfred entiende la petición, planifica los pasos (ir a la cocina, usar la cafetera, preparar el café, traerlo), actúa usando una herramienta (la cafetera) y entrega el resultado. Trasladado a software: la petición es el mensaje del usuario, la planificación es el razonamiento del LLM y la cafetera es una función de Python, una API o un buscador.
 
 Se llama «agente» por la **agencia** (*agency*): la capacidad de interactuar con el entorno, no solo de responder texto. Y la agencia es un espectro, no un interruptor:
 
@@ -45,7 +45,7 @@ Y el LLM, cuando lo necesita, genera la llamada:
 send_message_to("Manager", "Can we postpone today's meeting?")
 ```
 
-Consecuencia práctica que me apunto: el diseño de las herramientas tiene un impacto enorme en la calidad del agente. Algunas tareas exigen herramientas muy específicas; otras se resuelven con herramientas generales como `web_search`.
+Consecuencia práctica: el diseño de las herramientas tiene un impacto enorme en la calidad del agente. Algunas tareas exigen herramientas muy específicas; otras se resuelven con herramientas generales como `web_search`.
 
 Aplicaciones que cita el curso:
 
@@ -81,7 +81,7 @@ Lo que esto significa para un agente: todo lo que el agente «piensa» y «decid
 
 ## Mensajes, tokens especiales y plantillas de chat
 
-En una interfaz de chat parece que intercambio mensajes con el modelo, pero es una abstracción de la interfaz: antes de entrar en el LLM, todos los mensajes de la conversación se concatenan y formatean en un único prompt. El modelo no «recuerda» la conversación; la lee entera cada vez.
+En una interfaz de chat, el intercambio de mensajes con el modelo es una abstracción de la interfaz: antes de entrar en el LLM, todos los mensajes de la conversación se concatenan y formatean en un único prompt. El modelo no «recuerda» la conversación; la lee entera cada vez.
 
 ### Los tres roles
 
@@ -154,7 +154,7 @@ Arguments: a: int, b: int, Outputs: int
 
 Esa descripción es lo que el LLM conoce de la herramienta: al leerla en su entrada, sabe qué debe pasarle y qué esperar de vuelta. El curso muestra además una clase genérica `Tool` ficticia, parecida a las implementaciones reales, que guarda nombre, descripción, función, argumentos y salidas, y genera esa representación en texto automáticamente.
 
-Mi regla de oro de esta parte: si la descripción es ambigua, el modelo elegirá mal la herramienta o le pasará mal los argumentos. Describir bien una herramienta es programar el comportamiento del agente.
+Regla práctica de esta parte: si la descripción es ambigua, el modelo elegirá mal la herramienta o le pasará mal los argumentos. Describir bien una herramienta es programar el comportamiento del agente.
 
 ## El ciclo Thought → Action → Observation
 
@@ -203,7 +203,7 @@ Qué ha pasado por dentro, paso a paso:
 4. Ese resultado se añadió al historial como Observation, y el historial completo volvió a entrar en el modelo como prompt.
 5. Con el dato en contexto, el modelo generó la respuesta final y el bucle terminó.
 
-La clave que no tengo que perder: el modelo nunca ejecutó nada. Escribió texto con forma de llamada; quien ejecutó fue el programa que lo rodea. Por eso el control de permisos, la validación de argumentos y los límites de pasos viven en ese programa, no en el LLM.
+El punto clave es que el modelo nunca ejecutó nada. Escribió texto con forma de llamada; quien ejecutó fue el programa que lo rodea. Por eso el control de permisos, la validación de argumentos y los límites de pasos viven en ese programa, no en el LLM.
 
 El bucle termina cuando:
 
@@ -213,9 +213,9 @@ El bucle termina cuando:
 
 ## Biblioteca de agentes ficticia y primer agente con smolagents
 
-El curso es agnóstico respecto a frameworks: quiere centrarse en los conceptos y no en los detalles de una librería concreta. Por eso la Unidad 1 usa una biblioteca de agente ficticia (*dummy agent library*) y una API serverless sencilla para acceder al LLM. La idea que demuestra es que el núcleo de cualquier librería de agentes es añadir información al *system prompt*: la descripción de las herramientas y las instrucciones del ciclo Thought → Action → Observation, con un formato fijo de salida y una respuesta final marcada.
+El curso es agnóstico respecto a frameworks: se centra en los conceptos y no en los detalles de una librería concreta. Por eso la Unidad 1 usa una biblioteca de agente ficticia (*dummy agent library*) y una API serverless sencilla para acceder al LLM. La idea que demuestra es que el núcleo de cualquier librería de agentes es añadir información al *system prompt*: la descripción de las herramientas y las instrucciones del ciclo Thought → Action → Observation, con un formato fijo de salida y una respuesta final marcada.
 
-Para llamar al modelo se usa la API serverless de Hugging Face con `InferenceClient` y su método de chat, que es el recomendado porque aplica correctamente la plantilla de chat de cada modelo y facilita cambiar de modelo sin reescribir el código. En mi caso, como la cuenta gratuita no tiene créditos de inferencia, hago las prácticas en local con Ollama.
+Para llamar al modelo se usa la API serverless de Hugging Face con `InferenceClient` y su método de chat, que es el recomendado porque aplica correctamente la plantilla de chat de cada modelo y facilita cambiar de modelo sin reescribir el código. En este repositorio, las prácticas se ejecutan en local con Ollama.
 
 **smolagents** es la librería de Hugging Face para construir agentes con poco código. Se centra en `CodeAgent`, un tipo de agente que realiza sus acciones mediante bloques de código Python y observa los resultados ejecutando ese código. Por dentro se comporta igual que el agente ficticio: piensa, actúa y observa en ciclo hasta llegar a la respuesta final.
 
@@ -226,7 +226,7 @@ Para construir un agente hacen falta, como mínimo, dos elementos:
 
 En el tutorial de la unidad, el agente se publica en un Space de Hugging Face y puede usar herramientas como búsqueda web con DuckDuckGo, generación de imágenes o consulta de la hora en una zona horaria, además de herramientas propias definidas con el decorador `@tool`, donde importan los tipos de entrada y salida y un *docstring* bien formado que describa cada argumento.
 
-Nota de seguridad que me apunto: ejecutar código generado por un LLM exige precaución. Debe hacerse en entornos controlados y con permisos mínimos, porque una instrucción maliciosa o un error del modelo se convierten en código real ejecutándose.
+Nota de seguridad: ejecutar código generado por un LLM exige precaución. Debe hacerse en entornos controlados y con permisos mínimos, porque una instrucción maliciosa o un error del modelo se convierten en código real ejecutándose.
 
 ## Errores típicos al empezar
 
@@ -254,7 +254,7 @@ Nota de seguridad que me apunto: ejecutar código generado por un LLM exige prec
 | ReAct | Patrón que alterna razonamiento y actuación con herramientas |
 | CodeAgent | Agente de smolagents que actúa escribiendo y ejecutando código |
 
-## Para repasar en un minuto
+## Síntesis
 
 Agente = LLM que razona y planifica + herramientas que actúan + bucle Thought → Action → Observation que integra resultados hasta la respuesta final. El *system prompt* lleva las herramientas y el formato; la plantilla de chat convierte los mensajes en el prompt que el modelo entiende.
 
