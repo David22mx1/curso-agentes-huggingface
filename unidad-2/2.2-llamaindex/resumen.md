@@ -1,6 +1,6 @@
 # Unidad 2.2. LlamaIndex
 
-**Estado:** teoría completada. Las prácticas del apartado están preparadas para el entorno local (Ollama con `qwen3:8b`) y se publicarán en esta carpeta tras su ejecución y verificación.
+**Estado:** completada. Las prácticas del apartado (archivos 20–24) han sido ejecutadas y verificadas en local; véase la carpeta [`practicas/`](practicas/).
 
 LlamaIndex es un framework orientado a conectar modelos de lenguaje con datos propios. Su aportación diferencial frente a smolagents es la recuperación de información: indexar documentos y consultarlos desde el agente, de modo que las respuestas se apoyen en una fuente documental controlada y no solo en el conocimiento del modelo.
 

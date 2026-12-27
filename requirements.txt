@@ -1,15 +1,39 @@
-# Dependencias de las prácticas publicadas (Unidades 1 y 2.1).
-# Ejecución local con Ollama (modelo qwen3:8b); véase el README principal.
+# Dependencias de las prácticas publicadas (Unidades 1 y 2).
+# Ejecución local con Ollama (qwen3:8b; visión qwen2.5vl:7b; embeddings nomic-embed-text).
 
-# Framework de agentes y conexión con el modelo local
-smolagents[litellm,toolkit]
+# Frameworks de agentes y conexión con el modelo local
+smolagents[all]
 litellm
 ollama
+llama-index-core
+llama-index-llms-ollama
+llama-index-embeddings-ollama
+llama-index-vector-stores-chroma
+llama-index-tools-mcp
+llama-index-workflows
+langgraph
+langchain-core
+langchain-ollama
+langchain-community
+langchain-text-splitters
 
 # Herramientas utilizadas en las prácticas
 duckduckgo-search
 pytz
 numpy
+pandas
+matplotlib
+plotly
+geopandas
+shapely
+kaleido
+rank-bm25
+chromadb
+helium
+selenium
+pillow
+requests
+mcp
 
 # Inspección de ejecuciones (práctica 7_langfuse.py)
 langfuse

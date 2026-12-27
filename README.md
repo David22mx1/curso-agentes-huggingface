@@ -11,7 +11,9 @@ Soy estudiante de 2.º de SMR (Sistemas Microinformáticos y Redes) y el próxim
 
 ## Enfoque de trabajo
 
-El curso utiliza por defecto la API de inferencia de Hugging Face. En este repositorio, las prácticas se ejecutan en local con [Ollama](https://ollama.com/) y el modelo `qwen3:8b`, conectado mediante `LiteLLMModel` de smolagents. El código de los agentes es el del curso; la única adaptación es el proveedor del modelo. Esta configuración permite ejecutar y depurar los agentes sin depender de créditos de inferencia y con control completo del entorno.
+El curso utiliza por defecto la API de inferencia de Hugging Face. En este repositorio, las prácticas se ejecutan en local con [Ollama](https://ollama.com/), lo que permite ejecutar y depurar los agentes sin depender de créditos de inferencia y con control completo del entorno.
+
+> **Nota sobre el código:** las prácticas están adaptadas para ejecutarse en local con Ollama (`qwen3:8b`; `qwen2.5vl:7b` en visión y `nomic-embed-text` en embeddings), en lugar de los modelos y servicios que utiliza el curso por defecto. Por ello, el código puede cambiar respecto al original en la configuración del modelo y en ajustes menores de compatibilidad.
 
 ## Progreso
 
@@ -19,12 +21,12 @@ El curso utiliza por defecto la API de inferencia de Hugging Face. En este repos
 | --- | --- | --- | --- |
 | Unidad 1 | Fundamentos de los agentes de IA | ✅ Completada — 90 % en el cuestionario final | [Resumen](unidad-1/resumen.md) · [Prácticas](unidad-1/practicas/) |
 | Unidad 2.1 | smolagents | ✅ Completada, incluido el cuestionario final | [Resumen](unidad-2/2.1-smolagents/resumen.md) · [Prácticas](unidad-2/2.1-smolagents/practicas/) |
-| Unidad 2.2 | LlamaIndex | ✅ Teoría completada; prácticas preparadas | [Resumen](unidad-2/2.2-llamaindex/resumen.md) |
-| Unidad 2.3 | LangGraph | 🔄 En curso; prácticas preparadas | [Resumen](unidad-2/2.3-langgraph/resumen.md) |
+| Unidad 2.2 | LlamaIndex | ✅ Completada, prácticas ejecutadas y verificadas | [Resumen](unidad-2/2.2-llamaindex/resumen.md) · [Prácticas](unidad-2/2.2-llamaindex/practicas/) |
+| Unidad 2.3 | LangGraph | ✅ Completada, prácticas ejecutadas y verificadas | [Resumen](unidad-2/2.3-langgraph/resumen.md) · [Prácticas](unidad-2/2.3-langgraph/practicas/) |
 | Unidad 3 | Casos de uso | ⏳ Pendiente | — |
 | Unidad 4 | Proyecto final (GAIA) | ⏳ Pendiente | — |
 
-Las prácticas de la Unidad 2 (2.1–2.3) están preparadas y adaptadas al entorno local descrito; se incorporarán a cada carpeta a medida que se ejecuten y verifiquen.
+Las 20 prácticas de la Unidad 2 (2.1–2.3) han sido ejecutadas y verificadas en el entorno local descrito.
 
 ## Prácticas publicadas
 
@@ -40,6 +42,27 @@ Las prácticas de la Unidad 2 (2.1–2.3) están preparadas y adaptadas al entor
 - [`5_tiempo_preparacion.py`](unidad-2/2.1-smolagents/practicas/5_tiempo_preparacion.py) — Imports autorizados en el entorno de ejecución (`additional_authorized_imports`).
 - [`6_party_preparator.py`](unidad-2/2.1-smolagents/practicas/6_party_preparator.py) — Agente completo con varias herramientas, incluida una clase `Tool` propia.
 - [`7_langfuse.py`](unidad-2/2.1-smolagents/practicas/7_langfuse.py) — Inspección de ejecuciones con OpenTelemetry y Langfuse. Las claves del archivo son marcadores de posición; deben sustituirse por credenciales propias fuera del repositorio (véase [`.env.example`](.env.example)).
+- [`8_tool_calling.py`](unidad-2/2.1-smolagents/practicas/8_tool_calling.py) — `ToolCallingAgent`: acciones como llamadas JSON frente a fragmentos de código.
+- [`9_tool_catering.py`](unidad-2/2.1-smolagents/practicas/9_tool_catering.py) y [`10_tool_superhero.py`](unidad-2/2.1-smolagents/practicas/10_tool_superhero.py) — Herramientas propias con `@tool` y con subclase de `Tool`.
+- [`11_herramientas_predefinidas.py`](unidad-2/2.1-smolagents/practicas/11_herramientas_predefinidas.py) — Caja de herramientas predefinidas de smolagents.
+- [`12_herramientas_compartidas.py`](unidad-2/2.1-smolagents/practicas/12_herramientas_compartidas.py) y [`12b_herramientas_mcp.py`](unidad-2/2.1-smolagents/practicas/12b_herramientas_mcp.py) — Herramientas compartidas (LangChain, Hub) y colección de un servidor MCP. Opcionales con servicios externos, desactivadas por defecto.
+- [`13_retrieval_web.py`](unidad-2/2.1-smolagents/practicas/13_retrieval_web.py) y [`14_retrieval_bm25.py`](unidad-2/2.1-smolagents/practicas/14_retrieval_bm25.py) — Agentes de recuperación: web y base de conocimiento propia con BM25.
+- [`15_multiagente_baseline.py`](unidad-2/2.1-smolagents/practicas/15_multiagente_baseline.py) y [`16_multiagente_mapa.py`](unidad-2/2.1-smolagents/practicas/16_multiagente_mapa.py) — Sistema multiagente con agente web gestionado; el segundo genera un mapa y lo valida con un modelo de visión.
+- [`17_vision_imagenes.py`](unidad-2/2.1-smolagents/practicas/17_vision_imagenes.py) y [`18_vision_navegador.py`](unidad-2/2.1-smolagents/practicas/18_vision_navegador.py) — Agente con visión sobre imágenes y agente navegador (Selenium y Helium) con capturas por paso.
+
+### Unidad 2.2 — LlamaIndex
+
+- [`20_llamahub_ollama.py`](unidad-2/2.2-llamaindex/practicas/20_llamahub_ollama.py) — Primera llamada al modelo local desde LlamaIndex.
+- [`21_componentes_rag.py`](unidad-2/2.2-llamaindex/practicas/21_componentes_rag.py) — Pipeline RAG completo: documentos, troceado, Chroma, índice, consultas y evaluación.
+- [`22_herramientas.py`](unidad-2/2.2-llamaindex/practicas/22_herramientas.py) — Herramientas: funciones, motor de consultas y utilidades (Gmail y MCP opcionales, desactivados).
+- [`23_agentes.py`](unidad-2/2.2-llamaindex/practicas/23_agentes.py) — Agentes con estado y sistema multiagente con traspaso entre especialistas.
+- [`24_workflows.py`](unidad-2/2.2-llamaindex/practicas/24_workflows.py) — Workflows por eventos: pasos, bucles, ramas y estado compartido.
+
+### Unidad 2.3 — LangGraph
+
+- [`40_building_blocks.py`](unidad-2/2.3-langgraph/practicas/40_building_blocks.py) — Bloques básicos: estado, nodos y aristas.
+- [`41_mail_sorting.py`](unidad-2/2.3-langgraph/practicas/41_mail_sorting.py) — Clasificación de correo con ramas condicionales.
+- [`42_document_analysis.py`](unidad-2/2.3-langgraph/practicas/42_document_analysis.py) — Agente ReAct de análisis de documentos.
 
 ## Stack técnico
 
@@ -47,8 +70,8 @@ Las prácticas de la Unidad 2 (2.1–2.3) están preparadas y adaptadas al entor
 | --- | --- |
 | Lenguaje | Python 3.10+ |
 | Frameworks de agentes | smolagents (2.1) · LlamaIndex (2.2) · LangGraph (2.3) |
-| Modelo local | Ollama con `qwen3:8b`, vía LiteLLM |
-| Herramientas | Búsqueda web DuckDuckGo, visita de páginas web, herramientas propias con `@tool` y `Tool` |
+| Modelo local | Ollama con `qwen3:8b` (visión: `qwen2.5vl:7b`; embeddings: `nomic-embed-text`) |
+| Herramientas | Búsqueda web DuckDuckGo, visita de páginas, herramientas propias, MCP, RAG (BM25 y Chroma) y navegador con Selenium/Helium |
 | Observabilidad | OpenTelemetry y Langfuse |
 
 ## Cómo ejecutar
@@ -56,8 +79,10 @@ Las prácticas de la Unidad 2 (2.1–2.3) están preparadas y adaptadas al entor
 Requisitos: Python 3.10 o superior y [Ollama](https://ollama.com/) instalado y en marcha.
 
 ```bash
-# 1. Descargar el modelo local
+# 1. Descargar los modelos locales
 ollama pull qwen3:8b
+ollama pull qwen2.5vl:7b        # solo prácticas de visión
+ollama pull nomic-embed-text    # solo prácticas RAG de LlamaIndex
 
 # 2. Crear y activar el entorno virtual
 python -m venv .venv
@@ -95,10 +120,12 @@ curso-agentes-huggingface/
     │   └── practicas/
     ├── 2.2-llamaindex/
     │   ├── README.md
-    │   └── resumen.md
+    │   ├── resumen.md
+    │   └── practicas/
     └── 2.3-langgraph/
         ├── README.md
-        └── resumen.md
+        ├── resumen.md
+        └── practicas/
 ```
 
 ## Autor

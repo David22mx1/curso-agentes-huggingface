@@ -1,6 +1,6 @@
 # Unidad 2.3. LangGraph
 
-**Estado:** en curso. Las prácticas del apartado están preparadas para el entorno local (Ollama con `qwen3:8b`) y se publicarán en esta carpeta tras su ejecución y verificación.
+**Estado:** completada. Las prácticas del apartado (archivos 40–42) han sido ejecutadas y verificadas en local; véase la carpeta [`practicas/`](practicas/).
 
 LangGraph modela el agente como un grafo de estados: nodos que ejecutan pasos, aristas que definen las transiciones entre ellos y un estado compartido que circula por el grafo. Frente a frameworks donde el bucle del agente es implícito, aquí el flujo es explícito y, por tanto, inspeccionable y controlable.
 
