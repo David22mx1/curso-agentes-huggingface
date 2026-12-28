@@ -7,8 +7,6 @@
 
 Repositorio de seguimiento del [Agents Course de Hugging Face](https://huggingface.co/learn/agents-course/): resúmenes técnicos por unidad y código de las prácticas, ejecutadas en local.
 
-Soy estudiante de 2.º de SMR (Sistemas Microinformáticos y Redes) y el próximo curso iniciaré el Grado Superior de ASIR (Administración de Sistemas Informáticos en Red). Este repositorio documenta mi formación complementaria en agentes de IA: el trabajo de cada unidad, incluidos los ejercicios recomendados además de los obligatorios, con el código resultante y las notas de estudio correspondientes.
-
 ## Enfoque de trabajo
 
 El curso utiliza por defecto la API de inferencia de Hugging Face. En este repositorio, las prácticas se ejecutan en local con [Ollama](https://ollama.com/), lo que permite ejecutar y depurar los agentes sin depender de créditos de inferencia y con control completo del entorno.
