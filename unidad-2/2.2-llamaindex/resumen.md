@@ -15,6 +15,22 @@ LlamaIndex es un framework orientado a conectar modelos de lenguaje con datos pr
 
 LlamaIndex resulta especialmente adecuado cuando el agente debe trabajar sobre documentación propia: manuales, apuntes o bases de conocimiento internas. En ese escenario, el diseño del índice y de la recuperación pesa tanto como el modelo elegido. Frente a smolagents, el enfoque es menos minimalista y más orientado a aplicaciones de datos.
 
+## Prácticas del apartado
+
+| Archivo | Qué trabaja |
+| --- | --- |
+| [`20_llamahub_ollama.py`](practicas/20_llamahub_ollama.py) | Primera llamada al modelo local desde LlamaIndex: configuración del cliente Ollama (temperatura, ventana de contexto, timeout) y respuesta completada. |
+| [`21_componentes_rag.py`](practicas/21_componentes_rag.py) | Pipeline RAG completo: lectura de documentos, troceado con `SentenceSplitter`, embeddings locales, índice vectorial en Chroma, consultas y evaluación de la recuperación. |
+| [`22_herramientas.py`](practicas/22_herramientas.py) | Herramientas como funciones (`FunctionTool`) y como motor de consultas (`QueryEngineTool`); Gmail y MCP quedan como opcionales desactivados. |
+| [`23_agentes.py`](practicas/23_agentes.py) | Agentes con estado y sistema multiagente con traspaso entre especialistas (`AgentWorkflow`). |
+| [`24_workflows.py`](practicas/24_workflows.py) | Workflows por eventos: pasos tipados, bucles, ramas y estado compartido entre pasos. |
+
+## Decisiones de adaptación local
+
+- **Embeddings locales con `nomic-embed-text`.** El curso usa servicios de pago para vectorizar; en local, el modelo de embeddings corre en Ollama y el índice se persiste en Chroma sin claves.
+- **Un único event loop por archivo.** El cliente asíncrono de Ollama queda ligado al primer bucle de eventos: reutilizarlo tras un segundo `asyncio.run()` falla con «Event loop is closed». Las prácticas 23 y 24 se reestructuraron a un solo bucle para evitarlo.
+- **Opcionales con servicios externos desactivados.** Gmail y los servidores MCP externos se dejan tras interruptores en el código: la práctica se ejecuta completa sin conectar ninguna cuenta.
+
 ## Fuentes
 
 - [Agents Course de Hugging Face — Unidad 2](https://huggingface.co/learn/agents-course/unit2/introduction)

@@ -1,42 +1,44 @@
 # Dependencias de las prácticas publicadas (Unidades 1 y 2).
 # Ejecución local con Ollama (qwen3:8b; visión qwen2.5vl:7b; embeddings nomic-embed-text).
+# Rangos mínimos verificados en diciembre de 2026; mcp se acota a <2 porque la
+# práctica 12b (servidor MCP de PubMed) no es compatible con mcp 2.x.
 
 # Frameworks de agentes y conexión con el modelo local
-smolagents[all]
-litellm
-ollama
-llama-index-core
-llama-index-llms-ollama
-llama-index-embeddings-ollama
-llama-index-vector-stores-chroma
-llama-index-tools-mcp
-llama-index-workflows
-langgraph
-langchain-core
-langchain-ollama
-langchain-community
-langchain-text-splitters
+smolagents[all]>=1.26
+litellm>=1.0
+ollama>=0.4
+llama-index-core>=0.12
+llama-index-llms-ollama>=0.5
+llama-index-embeddings-ollama>=0.5
+llama-index-vector-stores-chroma>=0.4
+llama-index-tools-mcp>=0.3
+llama-index-workflows>=1.0
+langgraph>=0.2
+langchain-core>=0.3
+langchain-ollama>=0.2
+langchain-community>=0.3
+langchain-text-splitters>=0.3
 
 # Herramientas utilizadas en las prácticas
-duckduckgo-search
-pytz
-numpy
-pandas
-matplotlib
-plotly
-geopandas
-shapely
-kaleido
-rank-bm25
-chromadb
-helium
-selenium
-pillow
-requests
-mcp
+duckduckgo-search>=6.0
+pytz>=2024.1
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+plotly>=5.0
+geopandas>=0.14
+shapely>=2.0
+kaleido>=0.2
+rank-bm25>=0.2
+chromadb>=0.5
+helium>=5.0
+selenium>=4.0
+pillow>=10.0
+requests>=2.31
+mcp>=1.0,<2.0
 
 # Inspección de ejecuciones (práctica 7_langfuse.py)
-langfuse
-opentelemetry-sdk
-opentelemetry-exporter-otlp
-openinference-instrumentation-smolagents
+langfuse>=3.0
+opentelemetry-sdk>=1.46
+opentelemetry-exporter-otlp>=1.46
+openinference-instrumentation-smolagents>=0.1

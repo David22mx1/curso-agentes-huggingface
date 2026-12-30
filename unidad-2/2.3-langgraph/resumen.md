@@ -15,6 +15,20 @@ LangGraph modela el agente como un grafo de estados: nodos que ejecutan pasos, a
 
 LangGraph aporta el mayor control de los tres frameworks de la Unidad 2, a cambio de más código de estructura. Es la opción adecuada cuando el flujo tiene ramas, validaciones o pasos obligatorios que no pueden quedar a criterio del modelo.
 
+## Prácticas del apartado
+
+| Archivo | Qué trabaja |
+| --- | --- |
+| [`40_building_blocks.py`](practicas/40_building_blocks.py) | Bloques básicos sin modelo: estado tipado, nodos y aristas condicionales que deciden el siguiente paso según el estado. |
+| [`41_mail_sorting.py`](practicas/41_mail_sorting.py) | Clasificación de correo con ramas: detección de spam, categorización y borrador de respuesta, con el flujo completo declarado como grafo. |
+| [`42_document_analysis.py`](practicas/42_document_analysis.py) | Agente ReAct de análisis de documentos: nodo de modelo, nodo de herramientas (`ToolNode`) y condición de salida explícita, con un modelo de visión para extraer texto de imágenes. |
+
+## Decisiones de adaptación local
+
+- **Dos modelos locales con papeles separados.** El razonamiento va con `qwen3:8b` y la extracción de texto de imágenes con `qwen2.5vl:7b`, en lugar del único modelo multimodal de pago del curso.
+- **Temperatura 0 en clasificación.** En tareas de decisión (spam o no, categoría) se busca salida estable y reproducible, no creatividad.
+- **El grafo como contrato del flujo.** Frente al bucle implícito de otros frameworks, aquí cada rama y cada condición de salida quedan declaradas: el comportamiento del agente se puede leer y auditar antes de ejecutarlo.
+
 ## Fuentes
 
 - [Agents Course de Hugging Face — Unidad 2](https://huggingface.co/learn/agents-course/unit2/introduction)

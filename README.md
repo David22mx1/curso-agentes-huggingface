@@ -13,6 +13,18 @@ El curso utiliza por defecto la API de inferencia de Hugging Face. En este repos
 
 > **Nota sobre el código:** las prácticas están adaptadas para ejecutarse en local con Ollama (`qwen3:8b`; `qwen2.5vl:7b` en visión y `nomic-embed-text` en embeddings), en lugar de los modelos y servicios que utiliza el curso por defecto. Por ello, el código puede cambiar respecto al original en la configuración del modelo y en ajustes menores de compatibilidad.
 
+## Highlights técnicos
+
+Decisiones de diseño tomadas al adaptar el curso a un entorno local reproducible:
+
+- **Ejecución local con Ollama en lugar de la API de inferencia.** Sin créditos ni claves: cada práctica se puede ejecutar, depurar y repetir sin coste, a cambio de trabajar con modelos pequeños y asumir sus límites.
+- **Modelo de 8B como opción por defecto, no el de 14B.** El `qwen3:14b` no cabe en los 8 GB de VRAM disponibles y parte del cálculo cae a CPU (un paso multiagente tardó 267 s). El `qwen3:8b` cabe entero en GPU y responde en decenas de segundos por paso; visión y embeddings usan modelos especializados (`qwen2.5vl:7b` y `nomic-embed-text`) en lugar de forzar un único modelo para todo.
+- **Búsqueda web con DuckDuckGo en lugar de SerpAPI.** Mismo papel en el agente, sin clave ni cuenta externa; los servicios opcionales del curso (Hub, Gmail, MCP externos) quedan desactivados por defecto con interruptores explícitos en el código.
+- **Observabilidad con OpenTelemetry y Langfuse.** Cada ejecución deja traza de pasos, herramientas, tokens y tiempos, lo que permite comparar ejecuciones y depurar el bucle del agente en lugar de mirar solo la respuesta final.
+- **`additional_authorized_imports` como superficie de seguridad.** Un `CodeAgent` ejecuta código generado por el modelo: la lista de imports autorizados (con comodines `.*` solo donde la práctica lo necesita) es el mecanismo que acota qué puede importar ese código.
+- **Recuperación según el caso: BM25 y embeddings.** La práctica 14 usa BM25 (léxico, sin modelo de embeddings) y el pipeline RAG de LlamaIndex usa vectores con Chroma; comparar ambos deja claro cuándo compensa cada enfoque.
+- **Prácticas autocontenidas a propósito.** La configuración del modelo se repite en cada archivo en lugar de extraerse a un módulo común: cada práctica se puede copiar, ejecutar y estudiar de forma aislada, que es el objetivo de un repositorio de curso.
+
 ## Progreso
 
 | Unidad | Contenido | Estado | Material |
@@ -27,6 +39,8 @@ El curso utiliza por defecto la API de inferencia de Hugging Face. En este repos
 Las 20 prácticas de la Unidad 2 (2.1–2.3) han sido ejecutadas y verificadas en el entorno local descrito.
 
 ## Prácticas publicadas
+
+> La numeración conserva el orden de trabajo y deja huecos entre bloques (falta el 19 y se salta del 24 al 40) para poder insertar prácticas nuevas sin renumerar las ya publicadas.
 
 ### Unidad 1 — Fundamentos
 
@@ -128,7 +142,7 @@ curso-agentes-huggingface/
 
 ## Autor
 
-**David Carrillo Mazuelas** — estudiante de SMR, próximo alumno de ASIR.
+**David Carrillo Mazuelas** — sistemas, redes e inteligencia artificial.
 
 - LinkedIn: [linkedin.com/in/david-carrillo-mazuelas-b8059a324](https://www.linkedin.com/in/david-carrillo-mazuelas-b8059a324/)
 - GitHub: [github.com/David22mx1](https://github.com/David22mx1)

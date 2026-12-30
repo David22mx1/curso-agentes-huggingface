@@ -18,3 +18,10 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Artefactos generados por las prácticas
+saved_map.png
+alfred_chroma_db_ollama/
+datos_alfred/
+*.log
+logs/
